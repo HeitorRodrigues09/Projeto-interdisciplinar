@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Paciente</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="page-header mt-4 pb-3 mb-4">
+                    <h1 class="fw-bold">Cadastro de Paciente</h1>
+                </div>
+
+                <div class="form-container rounded-3 p-4 mb-4">
+                    <form th:action="@{/pacientes/salvar}" method="POST" th:object="${paciente}">
+                        <div class="mb-3">
+                            <label for="idPaciente" class="form-label fw-bold">ID do Paciente:</label>
+                            <input type="text" class="form-control" name="idPaciente" th:field="*{idPaciente}" readonly>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="nomePaciente" class="form-label fw-bold">Nome do Paciente:</label>
+                            <input type="text" class="form-control" name="nomePaciente" th:field="*{nomePaciente}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="enderecoPaciente" class="form-label fw-bold">Endereço do Paciente:</label>
+                            <input type="text" class="form-control" name="enderecoPaciente" th:field="*{enderecoPaciente}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="telefonePaciente" class="form-label fw-bold">Telefone do Paciente:</label>
+                            <input type="text" class="form-control" name="telefonePaciente" th:field="*{telefonePaciente}">
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg px-4">
+                                <i class="fas fa-check-circle me-2"></i> Cadastrar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="mb-4">
+                    <a href="/pacientes/listar" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-2"></i> Voltar à lista
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Consultas</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="page-header">
+            <h1 class="text-primary">Lista de Consultas</h1>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <a href="/consultas/criar" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Nova Consulta
+            </a>
+        </div>
+
+        <div class="table-container">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped mb-0">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>ID</th>
+                            <th>Data e Hora</th>
+                            <th>Paciente</th>
+                            <th>Médico</th>
+                            <th>Observações</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="consulta : ${consultas}">
+                            <td th:text="${consulta.idConsulta}"></td>
+                            <td th:text="${#temporals.format(consulta.dataehoraConsulta, 'dd/MM/yyyy HH:mm')}"></td>
+                            <td th:text="${consulta.paciente.nomePaciente}"></td>
+                            <td th:text="${consulta.medico.nomeMedico}"></td>
+                            <td th:text="${consulta.observacoesConsulta}"></td>
+                            <td>
+                                <a th:href="@{/consultas/editar/{id}(id=${consulta.idConsulta})}" class="btn btn-sm btn-outline-primary me-1">
+                                    <i class="bi bi-pencil"></i> Editar
+                                </a>
+                                <a th:href="@{/consultas/excluir/{id}(id=${consulta.idConsulta})}" class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-trash"></i> Excluir
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <a href="/" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Voltar à página inicial
+            </a>
+        </div>
+    </div>
+</body>
+</html>

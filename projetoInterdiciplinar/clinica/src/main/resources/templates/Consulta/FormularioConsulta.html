@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro de Consulta</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="page-header">
+                    <h1 class="text-primary">Cadastro de Consulta</h1>
+                </div>
+
+                <div class="form-container">
+                    <form th:action="@{/consultas/salvar}" th:object="${consulta}" method="post">
+                        <div class="mb-3">
+                            <label for="idConsulta" class="form-label fw-bold">ID da Consulta:</label>
+                            <input type="text" class="form-control" name="idConsulta" th:field="*{idConsulta}" readonly>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="dataehoraConsulta" class="form-label fw-bold">Data e Hora:</label>
+                            <input type="datetime-local" class="form-control" th:field="*{dataehoraConsulta}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="paciente" class="form-label fw-bold">Paciente:</label>
+                            <select class="form-select" th:field="*{paciente}" required>
+                                <option value="">Selecione o paciente</option>
+                                <option th:each="paciente : ${pacientes}" th:value="${paciente.idPaciente}" th:text="${paciente.nomePaciente}"></option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="medico" class="form-label fw-bold">Médico:</label>
+                            <select class="form-select" th:field="*{medico}" required>
+                                <option value="">Selecione o médico</option>
+                                <option th:each="medico : ${medicos}" th:value="${medico.idMedico}" th:text="${medico.nomeMedico}"></option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="observacoesConsulta" class="form-label fw-bold">Observações:</label>
+                            <textarea class="form-control" th:field="*{observacoesConsulta}" rows="3"></textarea>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-check-circle"></i> Salvar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="mt-4">
+                    <a href="/consultas/listar" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Voltar à lista
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

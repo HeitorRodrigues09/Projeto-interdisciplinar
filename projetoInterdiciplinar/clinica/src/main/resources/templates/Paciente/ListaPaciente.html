@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Pacientes</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="page-header mt-4 pb-3 mb-4">
+            <h1 class="fw-bold">Lista de Pacientes</h1>
+            <p class="lead">Exibição da lista de pacientes</p>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <a href="/pacientes/criar" class="btn btn-primary">
+                <i class="fas fa-plus-circle me-2"></i> Cadastrar Novo Paciente
+            </a>
+        </div>
+
+        <div class="table-container rounded-3">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Endereço</th>
+                            <th>Telefone</th>
+                            <th class="text-center">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="paciente : ${pacientes}">
+                            <td th:text="${paciente.idPaciente}"></td>
+                            <td th:text="${paciente.nomePaciente}"></td>
+                            <td th:text="${paciente.enderecoPaciente}"></td>
+                            <td th:text="${paciente.telefonePaciente}"></td>
+                            <td class="text-center">
+                                <a th:href="@{/pacientes/editar/{id}(id=${paciente.idPaciente})}" class="btn btn-sm btn-outline-primary me-1">
+                                    <i class="fas fa-edit"></i> Editar
+                                </a>
+                                <a th:href="@{/pacientes/excluir/{id}(id=${paciente.idPaciente})}" class="btn btn-sm btn-outline-danger">
+                                    <i class="fas fa-trash"></i> Excluir
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="mt-4 mb-4">
+            <a href="/" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-2"></i> Voltar à página inicial
+            </a>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
